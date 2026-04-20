@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   GLOBAL RESET & BASE
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #1e293b;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   GLASSMORPHISM CARD
+   ============================================================ */
+.glass-card {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: 16px;
+}
+
+/* ============================================================
+   GRADIENT BACKGROUNDS
+   ============================================================ */
+.gradient-hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0d9488 100%);
+}
+
+.gradient-danger {
+  background: linear-gradient(135deg, #ef444420, #f59e0b10);
+}
+
+/* ============================================================
+   SEVERITY BADGE VARIANTS
+   ============================================================ */
+.badge-critical {
+  @apply bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-semibold px-2 py-0.5 rounded-full;
+}
+.badge-warning {
+  @apply bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-semibold px-2 py-0.5 rounded-full;
+}
+.badge-resolved {
+  @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold px-2 py-0.5 rounded-full;
+}
+.badge-info {
+  @apply bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-semibold px-2 py-0.5 rounded-full;
+}
+
+/* ============================================================
+   BUTTON COMPONENTS
+   ============================================================ */
+.btn-primary {
+  @apply flex items-center justify-center gap-2 w-full py-3 px-6 rounded-xl font-semibold text-white
+         bg-teal-600 hover:bg-teal-500 active:scale-95
+         transition-all duration-200 shadow-lg shadow-teal-900/40;
+}
+
+.btn-danger {
+  @apply flex items-center justify-center gap-2 w-full py-3 px-6 rounded-xl font-semibold text-white
+         bg-red-600 hover:bg-red-500 active:scale-95
+         transition-all duration-200 shadow-lg shadow-red-900/40;
+}
+
+.btn-ghost {
+  @apply flex items-center justify-center gap-2 py-2 px-4 rounded-lg font-medium text-slate-300
+         hover:bg-white/5 active:scale-95 transition-all duration-150;
+}
+
+/* ============================================================
+   FORM INPUTS
+   ============================================================ */
+.input-field {
+  @apply w-full bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3
+         text-slate-100 placeholder-slate-500
+         focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-500
+         transition-all duration-200;
+}
+
+.select-field {
+  @apply w-full bg-slate-800/60 border border-slate-700 rounded-xl px-4 py-3
+         text-slate-100 appearance-none cursor-pointer
+         focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-500
+         transition-all duration-200;
+}
+
+/* ============================================================
+   PULSE DOT INDICATOR
+   ============================================================ */
+.pulse-dot {
+  @apply relative inline-flex h-3 w-3;
+}
+.pulse-dot::before {
+  content: '';
+  @apply absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75 animate-ping;
+}
+.pulse-dot::after {
+  content: '';
+  @apply relative inline-flex rounded-full h-3 w-3 bg-red-500;
+}
+
+/* ============================================================
+   PAGE LAYOUT (with bottom nav offset)
+   ============================================================ */
+.page-content {
+  @apply pb-20 min-h-screen;
+}
